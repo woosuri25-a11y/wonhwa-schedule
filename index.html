@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>원화중학교 주간 일정표</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #1a3a5c;
+    --blue-mid: #2d6a9f;
+    --blue-pale: #e8f1f8;
+    --blue-row: #f0f5fb;
+    --accent: #1e88e5;
+    --accent-hover: #1565c0;
+    --success: #2e7d32;
+    --success-bg: #e8f5e9;
+    --danger: #c62828;
+    --danger-bg: #ffebee;
+    --text-main: #1a2a3a;
+    --text-sub: #4a6278;
+    --border: #d0dce8;
+    --bg-page: #f4f7fa;
+    --bg-card: #ffffff;
+    --font: 'Noto Sans KR', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg-page); color: var(--text-main); font-size: 14px; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+    color: white; padding: 0 24px; display: flex; align-items: center;
+    justify-content: space-between; height: 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100;
+  }
+  .header h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .header-right { display: flex; gap: 8px; align-items: center; }
+  .btn-header {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; padding: 6px 13px; border-radius: 6px; font-size: 12px;
+    font-family: var(--font); cursor: pointer; transition: background 0.15s;
+  }
+  .btn-header:hover { background: rgba(255,255,255,0.25); }
+
+  /* TABS */
+  .tabs { background: var(--bg-card); border-bottom: 1px solid var(--border); display: flex; padding: 0 24px; }
+  .tab-btn {
+    padding: 12px 20px; font-size: 13px; font-weight: 500; font-family: var(--font);
+    cursor: pointer; border: none; background: none; color: var(--text-sub);
+    border-bottom: 3px solid transparent; margin-bottom: -1px; transition: all 0.15s;
+  }
+  .tab-btn.active { color: var(--blue-dark); border-bottom-color: var(--blue-dark); font-weight: 700; }
+  .tab-btn:hover:not(.active) { color: var(--text-main); background: var(--bg-page); }
+
+  /* MAIN */
+  .main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* CARD */
+  .card { background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border); margin-bottom: 16px; overflow: hidden; }
+
+  /* WEEK SELECTOR */
+  .week-select-bar {
+    display: flex; align-items: center; gap: 12px; padding: 13px 16px;
+    background: var(--blue-pale); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .week-select-bar label { font-size: 13px; font-weight: 700; color: var(--blue-dark); white-space: nowrap; }
+  .week-select-bar select {
+    font-family: var(--font); font-size: 13px; padding: 6px 10px;
+    border: 1px solid var(--border); border-radius: 6px; background: white; color: var(--text-main);
+  }
+  .btn-sync {
+    padding: 6px 14px; background: var(--accent); color: white; border: none;
+    border-radius: 6px; font-size: 12px; font-family: var(--font); font-weight: 500;
+    cursor: pointer; transition: background 0.15s; white-space: nowrap;
+  }
+  .btn-sync:hover { background: var(--accent-hover); }
+
+  /* INPUT FORM */
+  .input-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr 90px 120px 180px 100px auto;
+    gap: 8px; align-items: center; padding: 12px 16px;
+    background: #fafcff; border-bottom: 1px solid var(--border);
+  }
+  .input-grid input, .input-grid select {
+    font-family: var(--font); font-size: 13px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 6px; background: white; color: var(--text-main); width: 100%;
+  }
+  .input-grid input:focus, .input-grid select:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,136,229,0.15);
+  }
+  .btn-register {
+    padding: 7px 16px; background: var(--blue-dark); color: white; border: none;
+    border-radius: 6px; font-size: 13px; font-family: var(--font); font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: background 0.15s;
+  }
+  .btn-register:hover { background: var(--blue-mid); }
+
+  /* TIME RANGE */
+  .time-range { display: flex; align-items: center; gap: 4px; width: 100%; }
+  .time-range input {
+    flex: 1; min-width: 0;
+    font-family: var(--font); font-size: 13px; padding: 7px 6px;
+    border: 1px solid var(--border); border-radius: 6px; background: white;
+    color: var(--text-main); width: 100%; text-align: center;
+  }
+  .time-range input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,136,229,0.15); }
+  .time-sep { font-size: 12px; color: var(--text-sub); white-space: nowrap; flex-shrink: 0; }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    background: var(--blue-dark); color: white; padding: 10px 12px;
+    text-align: center; font-weight: 500; font-size: 12px; white-space: nowrap;
+  }
+  .data-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; }
+  .data-table tr:nth-child(even) td { background: var(--blue-row); }
+  .data-table tr:hover td { background: #dbeeff; }
+  .dept-name-cell {
+    font-weight: 700; color: var(--blue-dark); background: var(--blue-pale) !important;
+    text-align: left !important; padding-left: 16px !important;
+  }
+  .btn-del {
+    padding: 3px 8px; background: white; border: 1px solid #e0e0e0;
+    border-radius: 4px; font-size: 11px; color: var(--danger); cursor: pointer;
+  }
+  .btn-del:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+  /* ENTRY CARD (replaces m-chip in weekly view) */
+  .entry-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    min-width: 160px;
+    max-width: 260px;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: box-shadow 0.15s;
+  }
+  .entry-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .entry-card-top {
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; margin-bottom: 5px;
+  }
+  .entry-card-content {
+    font-size: 13px; font-weight: 700; color: var(--text-main);
+    margin-bottom: 4px; line-height: 1.4;
+  }
+  .entry-card-meta {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    font-size: 11px; color: var(--text-sub);
+  }
+  .entry-del-btn {
+    margin-left: auto;
+    background: #fff0f0;
+    border: 1px solid #ef9a9a;
+    color: var(--danger);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    font-size: 12px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .entry-del-btn:hover { background: var(--danger); color: white; }
+
+  /* CLEAR WEEK BUTTON */
+  .btn-clear-week {
+    margin-left: auto;
+    padding: 4px 12px;
+    background: white;
+    border: 1px solid #ef9a9a;
+    color: var(--danger);
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: var(--font);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-clear-week:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+  /* WEEKLY LIST - reuses monthly day-row styles */
+  #weeklyList .day-row { border-bottom: 1px solid var(--border); }
+  #weeklyList .day-row:last-child { border-bottom: none; }
+  #weeklyList .day-events { gap: 8px; padding: 10px 12px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* HOLIDAY */
+  .day-lbl.is-holiday { background: #fff0f0; border-right-color: #ef9a9a; }
+  .day-lbl.is-holiday .d-date { color: #b71c1c; }
+  .day-lbl.is-holiday .d-dow { color: #c62828; }
+  .holiday-tag {
+    display: inline-flex; align-items: center;
+    background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a;
+    border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* MONTHLY LIST */
+  .month-nav {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    background: var(--blue-pale); border-bottom: 1px solid var(--border);
+  }
+  .month-nav h2 { font-size: 16px; font-weight: 700; color: var(--blue-dark); flex: 1; text-align: center; }
+  .btn-nav {
+    padding: 6px 14px; background: var(--blue-dark); color: white; border: none;
+    border-radius: 6px; font-size: 13px; cursor: pointer; font-family: var(--font);
+  }
+  .btn-nav:hover { background: var(--blue-mid); }
+
+  .week-block { border-bottom: 2px solid var(--blue-pale); }
+  .week-block-header {
+    background: var(--blue-dark); color: white;
+    padding: 7px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .day-row { display: flex; border-bottom: 1px solid var(--border); min-height: 44px; }
+  .day-row:last-child { border-bottom: none; }
+  .day-lbl {
+    width: 96px; min-width: 96px; padding: 10px 10px 10px 14px;
+    background: var(--blue-pale); border-right: 2px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  }
+  .day-lbl.is-today { background: #fffde7; border-right-color: #f9a825; }
+  .day-lbl.is-today .d-date { color: #e65100; }
+  .day-lbl.is-weekend { background: #fff0f0; }
+  .day-lbl.is-weekend .d-date { color: #b71c1c; }
+  .d-date { font-size: 14px; font-weight: 700; color: var(--blue-dark); }
+  .d-dow { font-size: 11px; color: var(--text-sub); }
+  .day-events { flex: 1; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .m-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 10px; font-size: 12px; color: var(--text-main);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .m-dept { font-size: 10px; background: var(--blue-dark); color: white; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .m-time { font-size: 10px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .m-place { font-size: 10px; color: var(--text-sub); }
+  .no-evt { font-size: 12px; color: #ccc; }
+
+  /* DEPT MANAGE */
+  .dept-notice {
+    background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px;
+    padding: 9px 14px; margin: 12px; font-size: 12px; color: #795548;
+  }
+  .dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; padding: 12px; }
+  .dept-item { display: flex; gap: 4px; align-items: center; }
+  .dept-item input {
+    flex: 1; font-family: var(--font); font-size: 12px; padding: 6px 8px;
+    border: 1px solid var(--border); border-radius: 5px; background: white;
+  }
+  .dept-item input:focus { outline: none; border-color: var(--accent); }
+  .btn-dept-del {
+    padding: 5px 9px; border-radius: 5px; border: 1px solid #ef9a9a;
+    background: white; font-size: 11px; cursor: pointer; font-family: var(--font); color: var(--danger);
+  }
+  .btn-dept-del:hover { background: var(--danger-bg); }
+
+  /* CONFIG PANEL */
+  .config-panel {
+    background: #f0f4f8; border: 1px solid var(--border); border-radius: 8px;
+    padding: 0; margin-bottom: 16px; overflow: hidden;
+  }
+  .cfg-section { padding: 16px 18px; }
+  .cfg-section-title {
+    font-size: 13px; font-weight: 700; color: var(--blue-dark);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .cfg-notice {
+    background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 6px;
+    padding: 9px 12px; font-size: 11px; color: #2e7d32; margin-bottom: 10px; line-height: 1.6;
+  }
+  .cfg-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .cfg-row label { font-size: 12px; color: var(--text-sub); white-space: nowrap; min-width: 140px; }
+  .cfg-row input {
+    flex: 1; font-family: var(--font); font-size: 12px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 6px; background: white;
+  }
+  .cfg-row input:focus { outline: none; border-color: var(--accent); }
+  .cfg-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* PASSWORD MODAL */
+  .pw-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pw-box {
+    background: white; border-radius: 12px; padding: 28px 32px; width: 300px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2); text-align: center;
+  }
+  .pw-icon { font-size: 32px; margin-bottom: 8px; }
+  .pw-box h3 { font-size: 15px; font-weight: 700; color: var(--blue-dark); margin-bottom: 4px; }
+  .pw-box p { font-size: 12px; color: var(--text-sub); margin-bottom: 16px; }
+  .pw-box input {
+    width: 100%; padding: 10px 14px; font-family: var(--font); font-size: 15px;
+    border: 1.5px solid var(--border); border-radius: 8px; text-align: center;
+    letter-spacing: 6px; margin-bottom: 10px;
+  }
+  .pw-box input:focus { outline: none; border-color: var(--accent); }
+  .pw-err { color: var(--danger); font-size: 12px; margin-bottom: 8px; min-height: 16px; }
+  .pw-btns { display: flex; gap: 8px; }
+  .pw-btns button { flex: 1; padding: 9px; border-radius: 7px; font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; border: none; }
+  .pw-ok { background: var(--blue-dark); color: white; }
+  .pw-ok:hover { background: var(--blue-mid); }
+  .pw-cancel { background: #f0f0f0; color: var(--text-sub); }
+
+  /* SCHEDULE MODAL */
+  .s-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 500; overflow-y: auto;
+  }
+  .s-box { background: white; max-width: 900px; margin: 40px auto; border-radius: 12px; overflow: hidden; }
+  .s-head { background: var(--blue-dark); color: white; text-align: center; padding: 20px; }
+  .s-head h2 { font-size: 18px; font-weight: 700; }
+  .s-head p { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+  .s-foot { padding: 16px; text-align: center; border-top: 1px solid var(--border); }
+
+  /* SECTION TITLE */
+  .sec-title {
+    font-size: 14px; font-weight: 700; color: var(--blue-dark);
+    padding: 11px 16px 9px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px;
+  }
+
+  /* TOAST */
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--blue-dark); color: white; padding: 10px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; z-index: 9999; transition: transform 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #toast.error { background: var(--danger); }
+
+  .hidden { display: none !important; }
+  @media (max-width: 860px) {
+    .input-grid { grid-template-columns: 1fr 1fr; }
+    .main { padding: 12px; }
+    .day-lbl { width: 78px; min-width: 78px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🏫 원화중학교 주간 일정표</h1>
+  <div class="header-right">
+    <button class="btn-header" onclick="openScheduleView()">📋 학교일정 조회</button>
+    <button class="btn-header" onclick="requirePw(openConfig)">⚙️ 설정</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" id="tabBtn-weekly" onclick="switchTab('weekly',this)">📅 주간 일정</button>
+  <button class="tab-btn" id="tabBtn-monthly" onclick="switchTab('monthly',this)">📆 월간 일정</button>
+  <button class="tab-btn" id="tabBtn-depts" onclick="requirePw(openDeptsTab)">🏢 부서 관리</button>
+</div>
+
+<div class="main">
+
+  <!-- CONFIG PANEL -->
+  <div class="config-panel hidden" id="configPanel">
+
+    <div class="cfg-section">
+      <div class="cfg-section-title">📅 Google Sheets / Calendar 연동</div>
+      <div class="cfg-row">
+        <label>Apps Script URL</label>
+        <input type="text" id="cfgScript" placeholder="https://script.google.com/macros/s/..." />
+      </div>
+      <div class="cfg-row">
+        <label>Google Calendar ID</label>
+        <input type="text" id="cfgCalId" placeholder="xxx@group.calendar.google.com" />
+      </div>
+      <div class="cfg-row">
+        <label>Google API Key</label>
+        <input type="text" id="cfgApiKey" placeholder="AIza..." />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn-sync" onclick="saveConfig()">💾 설정 저장</button>
+        <button class="btn-sync" style="background:#607d8b;" onclick="testSheet()">🔗 연동 테스트</button>
+      </div>
+    </div>
+
+    <hr class="cfg-divider">
+
+    <div class="cfg-section">
+      <div class="cfg-section-title">🏫 NEIS 교육정보 개방 포털 연동</div>
+      <div class="cfg-notice">
+        NEIS 오픈API(edudata.kr)에서 발급받은 API 키와 학교 정보를 입력하면
+        학사일정(공휴일·재량휴업일·행사일 등)을 자동으로 불러옵니다.<br>
+        API 키 발급: <a href="https://open.neis.go.kr" target="_blank" style="color:var(--accent);">open.neis.go.kr</a>
+      </div>
+      <div class="cfg-row">
+        <label>NEIS API Key</label>
+        <input type="text" id="cfgNeisKey" placeholder="발급받은 NEIS API 키 입력" />
+      </div>
+      <div class="cfg-row">
+        <label>시도교육청 코드</label>
+        <select id="cfgNeisOrgCode" style="flex:1;font-family:var(--font);font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:white;">
+          <option value="">선택</option>
+          <option value="B10">서울특별시교육청</option>
+          <option value="C10">부산광역시교육청</option>
+          <option value="D10">대구광역시교육청</option>
+          <option value="E10">인천광역시교육청</option>
+          <option value="F10">광주광역시교육청</option>
+          <option value="G10">대전광역시교육청</option>
+          <option value="H10">울산광역시교육청</option>
+          <option value="I10">세종특별자치시교육청</option>
+          <option value="J10">경기도교육청</option>
+          <option value="K10">강원특별자치도교육청</option>
+          <option value="M10">충청북도교육청</option>
+          <option value="N10">충청남도교육청</option>
+          <option value="P10">전북특별자치도교육청</option>
+          <option value="Q10">전라남도교육청</option>
+          <option value="R10">경상북도교육청</option>
+          <option value="S10">경상남도교육청</option>
+          <option value="T10">제주특별자치도교육청</option>
+        </select>
+      </div>
+      <div class="cfg-row">
+        <label>학교 코드 (SD_SCHUL_CODE)</label>
+        <input type="text" id="cfgNeisSchulCode" placeholder="예: 7380292 (NEIS에서 확인)" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+        <button class="btn-sync" onclick="saveConfig()">💾 설정 저장</button>
+        <button class="btn-sync" style="background:#00897b;" onclick="syncNeisHolidays()">🏫 NEIS 학사일정 불러오기</button>
+        <span id="neisStatus" style="font-size:11px;color:var(--text-sub);"></span>
+      </div>
+      <div id="neisHolidayList" style="margin-top:10px;font-size:12px;color:var(--text-sub);"></div>
+    </div>
+
+    <hr class="cfg-divider">
+
+    <div class="cfg-section">
+      <div class="cfg-section-title">🔑 관리자 비밀번호 변경</div>
+      <div class="cfg-row">
+        <label>현재 비밀번호</label>
+        <input type="password" id="pwCur" placeholder="현재 비밀번호" />
+      </div>
+      <div class="cfg-row">
+        <label>새 비밀번호</label>
+        <input type="password" id="pwNw" placeholder="새 비밀번호" />
+      </div>
+      <div class="cfg-row">
+        <label>새 비밀번호 확인</label>
+        <input type="password" id="pwNwC" placeholder="새 비밀번호 재입력" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn-sync" style="background:#5c6bc0;" onclick="changePw()">비밀번호 변경</button>
+        <button class="btn-sync" style="background:#78909c;" onclick="closeConfig()">✕ 닫기</button>
+      </div>
+      <p style="font-size:11px;color:#999;margin-top:8px;">초기 비밀번호: *1953* | 관리자가 변경 가능합니다.</p>
+    </div>
+
+  </div>
+
+  <!-- ===== WEEKLY TAB ===== -->
+  <div class="tab-panel active" id="tab-weekly">
+    <div class="card">
+      <div class="week-select-bar">
+        <label>📆 주차 선택:</label>
+        <select id="weekSelect" onchange="onWeekChange()"></select>
+        <button class="btn-sync" onclick="syncCalendar()">📅 캘린더 동기화</button>
+      </div>
+      <div class="input-grid">
+        <select id="inDept"><option value="">부서 선택</option></select>
+        <input type="text" id="inContent" placeholder="업무내용 입력" />
+        <input type="text" id="inPerson" placeholder="담당자" />
+        <input type="date" id="inDate" />
+        <div class="time-range">
+          <input type="text" id="inTimeStart" placeholder="시작 (예: 09:00)" />
+          <span class="time-sep">~</span>
+          <input type="text" id="inTimeEnd" placeholder="마침 (예: 10:00)" />
+        </div>
+        <input type="text" id="inPlace" placeholder="장소" />
+        <button class="btn-register" onclick="addEntry()">등록</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">
+        📊 주간 일정표
+        <button class="btn-clear-week" onclick="clearWeek()">🗑 이번 주 전체 삭제</button>
+      </div>
+      <div id="weeklyList"></div>
+    </div>
+  </div>
+
+  <!-- ===== MONTHLY TAB ===== -->
+  <div class="tab-panel" id="tab-monthly">
+    <div class="card">
+      <div class="month-nav">
+        <button class="btn-nav" onclick="changeMonth(-1)">◀ 이전달</button>
+        <h2 id="monthTitle"></h2>
+        <button class="btn-nav" onclick="changeMonth(1)">다음달 ▶</button>
+      </div>
+      <div id="monthlyList"></div>
+    </div>
+  </div>
+
+  <!-- ===== DEPTS TAB ===== -->
+  <div class="tab-panel" id="tab-depts">
+    <div class="card">
+      <div class="sec-title">🏢 부서명 관리</div>
+      <div class="dept-notice">부서명을 직접 수정하세요. 저장하면 드롭다운 목록에 즉시 반영됩니다.</div>
+      <div class="dept-grid" id="deptGrid"></div>
+      <div style="padding:12px;display:flex;gap:8px;">
+        <button class="btn-register" onclick="saveDepts()">💾 저장</button>
+        <button class="btn-sync" style="background:#607d8b;" onclick="addDept()">+ 부서 추가</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PW MODAL -->
+<div class="pw-overlay hidden" id="pwOverlay">
+  <div class="pw-box">
+    <div class="pw-icon">🔒</div>
+    <h3>관리자 인증</h3>
+    <p>관리자 비밀번호를 입력하세요.</p>
+    <input type="password" id="pwInput" placeholder="비밀번호"
+      onkeydown="if(event.key==='Enter') confirmPw()" />
+    <div class="pw-err" id="pwErr"></div>
+    <div class="pw-btns">
+      <button class="pw-ok" onclick="confirmPw()">확인</button>
+      <button class="pw-cancel" onclick="cancelPw()">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="pw-overlay hidden" id="confirmModal">
+  <div class="pw-box">
+    <div class="pw-icon">⚠️</div>
+    <h3>확인</h3>
+    <p id="confirmMsg" style="margin-bottom:20px;font-size:13px;color:var(--text-main);line-height:1.5;"></p>
+    <div class="pw-btns">
+      <button class="pw-ok" style="background:var(--danger);" onclick="confirmOk()">삭제</button>
+      <button class="pw-cancel" onclick="confirmCancel()">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE MODAL -->
+<div class="s-overlay" id="schedMod">
+  <div class="s-box">
+    <div class="s-head">
+      <h2>📋 원화중학교 학교일정 조회</h2>
+      <p id="schedTitle"></p>
+    </div>
+    <div style="padding:20px;overflow-x:auto;">
+      <table class="timetable" id="schedTable" style="min-width:600px;"></table>
+    </div>
+    <div class="s-foot">
+      <button class="btn-register" onclick="closeScheduleView()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ===== STATE =====
+let depts = JSON.parse(localStorage.getItem('wh_depts') || 'null') || [
+  '교무기획부','교육과정부','교육연구부','체육예술건강교육부',
+  '진로진학상담부','방과후자공고부','학생생활안전부','교육정보부'
+];
+let entries = JSON.parse(localStorage.getItem('wh_entries') || '{}');
+let cfg = JSON.parse(localStorage.getItem('wh_cfg') || '{}');
+let adminPw = localStorage.getItem('wh_pw') || '*1953*';
+let currentWeek = '';
+let currentMonth = new Date(); currentMonth.setDate(1);
+let pwCb = null;
+
+const DAYS_KR = ['월요일','화요일','수요일','목요일','금요일'];
+
+// ===== PW =====
+function requirePw(cb) {
+  pwCb = cb;
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwErr').textContent = '';
+  document.getElementById('pwOverlay').classList.remove('hidden');
+  setTimeout(() => document.getElementById('pwInput').focus(), 80);
+}
+function confirmPw() {
+  if (document.getElementById('pwInput').value === adminPw) {
+    document.getElementById('pwOverlay').classList.add('hidden');
+    if (pwCb) { pwCb(); pwCb = null; }
+  } else {
+    document.getElementById('pwErr').textContent = '비밀번호가 틀렸습니다.';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+function cancelPw() { document.getElementById('pwOverlay').classList.add('hidden'); pwCb = null; }
+
+function changePw() {
+  const cur = document.getElementById('pwCur').value;
+  const nw = document.getElementById('pwNw').value;
+  const nwc = document.getElementById('pwNwC').value;
+  if (cur !== adminPw) { showToast('현재 비밀번호가 틀렸습니다.', true); return; }
+  if (!nw) { showToast('새 비밀번호를 입력하세요.', true); return; }
+  if (nw !== nwc) { showToast('새 비밀번호가 일치하지 않습니다.', true); return; }
+  adminPw = nw;
+  localStorage.setItem('wh_pw', adminPw);
+  ['pwCur','pwNw','pwNwC'].forEach(id => document.getElementById(id).value = '');
+  showToast('✅ 비밀번호가 변경되었습니다.');
+}
+
+// ===== WEEKS =====
+function getWeeks() {
+  const weeks = [];
+  const year = new Date().getFullYear();
+  // start from Jan 1, find first Monday (local time safe)
+  let d = new Date(year, 0, 1);
+  while (d.getDay() !== 1) d.setDate(d.getDate()+1);
+  for (let i=0;i<55;i++) {
+    const mon = new Date(d);
+    const fri = new Date(d); fri.setDate(fri.getDate()+4);
+    if (mon.getFullYear() > year+1) break;
+    weeks.push({ key: fmtLocal(mon), label: `${fs(mon)} ~ ${fs(fri)}`, fri });
+    d.setDate(d.getDate()+7);
+  }
+  return weeks;
+}
+
+// Local-safe date formatter (avoids UTC shift)
+function fmtLocal(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fd(d) { return d instanceof Date ? fmtLocal(d) : d; }
+function fs(d) {
+  const dt = typeof d==='string' ? new Date(d+'T00:00:00') : d;
+  return `${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}`;
+}
+function fmd(s) { if(!s)return''; const d=new Date(s+'T00:00:00'); return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`; }
+function weekDays(wk) {
+  // Generate Mon~Fri from week key (Monday date string)
+  return Array.from({length:5}, (_,i) => {
+    const d = new Date(wk+'T00:00:00');
+    d.setDate(d.getDate()+i);
+    return fmtLocal(d);
+  });
+}
+
+// ===== KOREAN PUBLIC HOLIDAYS (2025~2026) =====
+const HOLIDAYS = new Set([
+  // 2025
+  '2025-01-01','2025-01-28','2025-01-29','2025-01-30',
+  '2025-03-01','2025-05-05','2025-05-06','2025-06-06',
+  '2025-08-15','2025-10-03','2025-10-06','2025-10-07','2025-10-08','2025-10-09',
+  '2025-12-25',
+  // 2026
+  '2026-01-01','2026-02-17','2026-02-18','2026-02-19',
+  '2026-03-01','2026-03-02','2026-05-05','2026-06-06',
+  '2026-08-17','2026-09-24','2026-09-25','2026-09-26',
+  '2026-10-09','2026-12-25',
+]);
+
+// ===== INIT =====
+function init() {
+  applyNeisHolidays(); // merge stored NEIS holidays into HOLIDAYS set
+  const weeks = getWeeks();
+  const sel = document.getElementById('weekSelect');
+  const today = fd(new Date());
+  weeks.forEach(w => {
+    const o = document.createElement('option');
+    o.value = w.key; o.textContent = w.label;
+    if (w.key <= today && fd(w.fri) >= today) o.selected = true;
+    sel.appendChild(o);
+  });
+  currentWeek = sel.value || weeks[0].key;
+  loadCfgUI();
+  renderDeptDD();
+  renderWeekly();
+  renderMonthly();
+}
+
+function onWeekChange() { currentWeek = document.getElementById('weekSelect').value; renderWeekly(); }
+
+// ===== DEPT DROPDOWN =====
+function renderDeptDD() {
+  const sel=document.getElementById('inDept'), cur=sel.value;
+  sel.innerHTML='<option value="">부서 선택</option>';
+  depts.forEach(d=>{ const o=document.createElement('option');o.value=d;o.textContent=d;if(d===cur)o.selected=true;sel.appendChild(o); });
+}
+
+// ===== ADD ENTRY =====
+function addEntry() {
+  const dept=document.getElementById('inDept').value;
+  const content=document.getElementById('inContent').value.trim();
+  const person=document.getElementById('inPerson').value.trim();
+  const date=document.getElementById('inDate').value;
+  const timeStart=document.getElementById('inTimeStart').value.trim();
+  const timeEnd=document.getElementById('inTimeEnd').value.trim();
+  const place=document.getElementById('inPlace').value.trim();
+  if (!dept){showToast('부서를 선택하세요.',true);return;}
+  if (!content){showToast('업무내용을 입력하세요.',true);return;}
+  if (!entries[currentWeek]) entries[currentWeek]=[];
+  const e={id:Date.now(),dept,content,person,date,timeStart,timeEnd,place};
+  entries[currentWeek].push(e);
+  saveLocal();
+  pushSheet(e);
+  renderWeekly();
+  renderMonthly();
+  ['inContent','inPerson','inDate','inTimeStart','inTimeEnd','inPlace'].forEach(id=>document.getElementById(id).value='');
+  showToast('✅ 등록되었습니다.');
+}
+
+function delEntry(id) {
+  showConfirm('이 일정을 삭제할까요?', () => {
+    if (!entries[currentWeek]) return;
+    entries[currentWeek]=entries[currentWeek].filter(e=>e.id!==id);
+    saveLocal(); renderWeekly(); renderMonthly();
+    showToast('🗑 삭제되었습니다.');
+  });
+}
+
+// 월간 탭에서 삭제 — 어느 주차인지 모르므로 전체 탐색
+function delEntryMonthly(id) {
+  showConfirm('이 일정을 삭제할까요?', () => {
+    Object.keys(entries).forEach(wk => {
+      entries[wk] = entries[wk].filter(e => e.id !== id);
+    });
+    saveLocal(); renderWeekly(); renderMonthly();
+    showToast('🗑 삭제되었습니다.');
+  });
+}
+
+function clearWeek() {
+  const we = entries[currentWeek] || [];
+  if (we.length === 0) { showToast('삭제할 항목이 없습니다.'); return; }
+  showConfirm(
+    `이번 주 일정 ${we.length}건을 모두 삭제할까요?`,
+    () => {
+      entries[currentWeek] = [];
+      saveLocal(); renderWeekly(); renderMonthly();
+      showToast('🗑 이번 주 일정이 모두 삭제되었습니다.');
+    }
+  );
+}
+
+// ===== CONFIRM MODAL =====
+let confirmCb = null;
+function showConfirm(msg, cb) {
+  confirmCb = cb;
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmModal').classList.remove('hidden');
+}
+function confirmOk() {
+  document.getElementById('confirmModal').classList.add('hidden');
+  if (confirmCb) { confirmCb(); confirmCb = null; }
+}
+function confirmCancel() {
+  document.getElementById('confirmModal').classList.add('hidden');
+  confirmCb = null;
+}
+
+// ===== WEEKLY RENDER =====
+function renderWeekly() { renderTimetable(); }
+
+function renderTimetable() {
+  const days = weekDays(currentWeek);
+  const today = fd(new Date());
+  const we = entries[currentWeek] || [];
+
+  // Build event map by date
+  const evtMap = {};
+  days.forEach(d => { evtMap[d] = []; });
+  const noDates = [];
+  we.forEach(e => {
+    if (e.date && evtMap[e.date] !== undefined) evtMap[e.date].push(e);
+    else noDates.push(e);
+  });
+
+  // Sort each day's events by timeStart
+  days.forEach(d => evtMap[d].sort((a,b) => (a.timeStart||a.time||'').localeCompare(b.timeStart||b.time||'')));
+
+  const DOW_FULL = ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+  const list = document.getElementById('weeklyList');
+  list.innerHTML = '';
+
+  days.forEach(ds => {
+    const dt = new Date(ds + 'T00:00:00');
+    const dow = dt.getDay(); // 0=Sun,1=Mon...
+    const dowIdx = dow === 0 ? 6 : dow - 1; // Mon=0
+    const dowFull = DOW_FULL[dowIdx];
+    const isToday = ds === today;
+    const isHoliday = HOLIDAYS.has(ds);
+    const isSun = dow === 0;
+    const isRed = isHoliday || isSun;
+    const evts = evtMap[ds];
+    const dayNum = dt.getDate();
+
+    // Label class
+    let lblCls = 'day-lbl';
+    if (isToday) lblCls += ' is-today';
+    else if (isRed) lblCls += ' is-holiday';
+
+    // Holiday label
+    const holidayNames = {
+      '2025-01-01':'신정','2025-01-28':'설날연휴','2025-01-29':'설날','2025-01-30':'설날연휴',
+      '2025-03-01':'삼일절','2025-05-05':'어린이날','2025-05-06':'대체공휴일','2025-06-06':'현충일',
+      '2025-08-15':'광복절','2025-10-03':'개천절','2025-10-06':'추석연휴','2025-10-07':'추석',
+      '2025-10-08':'추석연휴','2025-10-09':'한글날','2025-12-25':'성탄절',
+      '2026-01-01':'신정','2026-02-17':'설날연휴','2026-02-18':'설날','2026-02-19':'설날연휴',
+      '2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날','2026-06-06':'현충일',
+      '2026-08-17':'광복절','2026-09-24':'추석연휴','2026-09-25':'추석','2026-09-26':'추석연휴',
+      '2026-10-09':'한글날','2026-12-25':'성탄절',
+    };
+    const holidayName = holidayNames[ds] || neisHolidays[ds] || (isSun ? '일요일' : '');
+
+    let evtsHtml = '';
+    if (evts.length === 0) {
+      evtsHtml = `<span class="no-evt">${isRed && holidayName ? `🔴 ${holidayName}` : '일정 없음'}</span>`;
+    } else {
+      const redTag = isRed && holidayName ? `<span class="holiday-tag">🔴 ${holidayName}</span>` : '';
+      evtsHtml = redTag + evts.map(e => {
+        const time = (e.timeStart||e.time||'') + (e.timeEnd ? ` ~ ${e.timeEnd}` : '');
+        return `<div class="entry-card">
+          <div class="entry-card-top">
+            <span class="m-dept">${e.dept}</span>
+            ${time ? `<span class="m-time">⏰ ${time}</span>` : ''}
+            <button class="entry-del-btn" onclick="delEntry(${e.id})" title="삭제">✕</button>
+          </div>
+          <div class="entry-card-content">${e.content}</div>
+          <div class="entry-card-meta">
+            ${e.person ? `<span>👤 ${e.person}</span>` : ''}
+            ${e.place ? `<span>📍 ${e.place}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    const row = document.createElement('div');
+    row.className = 'day-row';
+    row.innerHTML = `
+      <div class="${lblCls}">
+        <div class="d-date">${String(dayNum).padStart(2,'0')}일${isToday ? ' 🔵' : ''}</div>
+        <div class="d-dow">${dowFull}</div>
+        <div style="font-size:10px;margin-top:2px;${isRed?'color:#b71c1c;font-weight:700;':'color:var(--text-sub);'}">${fs(ds)}${isRed&&holidayName&&!isSun?' · '+holidayName:''}</div>
+      </div>
+      <div class="day-events">${evtsHtml}</div>`;
+    list.appendChild(row);
+  });
+
+  // 날짜 미지정 항목
+  if (noDates.length > 0) {
+    const sep = document.createElement('div');
+    sep.style.cssText = 'background:#f5f5f5;font-size:11px;color:#999;padding:6px 14px;font-weight:700;border-top:2px solid var(--blue-pale);';
+    sep.textContent = '날짜 미지정 항목';
+    list.appendChild(sep);
+    noDates.forEach(e => {
+      const time = (e.timeStart||e.time||'') + (e.timeEnd ? ` ~ ${e.timeEnd}` : '');
+      const row = document.createElement('div');
+      row.className = 'day-row';
+      row.innerHTML = `
+        <div class="day-lbl">
+          <div class="d-date" style="font-size:11px;">미지정</div>
+        </div>
+        <div class="day-events">
+          <div class="entry-card">
+            <div class="entry-card-top">
+              <span class="m-dept">${e.dept}</span>
+              ${time ? `<span class="m-time">⏰ ${time}</span>` : ''}
+              <button class="entry-del-btn" onclick="delEntry(${e.id})" title="삭제">✕</button>
+            </div>
+            <div class="entry-card-content">${e.content}</div>
+            <div class="entry-card-meta">
+              ${e.person ? `<span>👤 ${e.person}</span>` : ''}
+              ${e.place ? `<span>📍 ${e.place}</span>` : ''}
+            </div>
+          </div>
+        </div>`;
+      list.appendChild(row);
+    });
+  }
+}
+
+// ===== MONTHLY RENDER (LIST VIEW) =====
+function renderMonthly() {
+  const year=currentMonth.getFullYear(), month=currentMonth.getMonth();
+  document.getElementById('monthTitle').textContent=`${year}년 ${month+1}월`;
+  const list=document.getElementById('monthlyList'); list.innerHTML='';
+  const lastDay=new Date(year,month+1,0).getDate();
+  const today=fd(new Date());
+
+  // Gather events
+  const evtMap={};
+  Object.values(entries).forEach(arr=>arr.forEach(e=>{
+    if(!e.date)return;
+    const dt=new Date(e.date+'T00:00:00');
+    if(dt.getFullYear()===year&&dt.getMonth()===month){
+      if(!evtMap[e.date])evtMap[e.date]=[];
+      evtMap[e.date].push(e);
+    }
+  }));
+
+  let weekBuf=[];
+  for(let day=1;day<=lastDay;day++){
+    const ds=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const dt=new Date(ds+'T00:00:00');
+    const dow=dt.getDay(); // 0=Sun
+    const dowIdx=dow===0?6:dow-1; // Mon=0
+    if(dowIdx===0||day===1){
+      if(weekBuf.length>0) flushWeekBlock(list,weekBuf,evtMap,today);
+      weekBuf=[];
+    }
+    weekBuf.push({ds,dow,dowIdx,day});
+  }
+  if(weekBuf.length>0) flushWeekBlock(list,weekBuf,evtMap,today);
+}
+
+function flushWeekBlock(container,days,evtMap,today){
+  const blk=document.createElement('div'); blk.className='week-block';
+  const hdr=document.createElement('div'); hdr.className='week-block-header';
+  hdr.textContent=`${fmd(days[0].ds)} ~ ${fmd(days[days.length-1].ds)}`;
+  blk.appendChild(hdr);
+  const DOW_STR=['월','화','수','목','금','토','일'];
+  days.forEach(({ds,dow,day})=>{
+    const isToday=ds===today;
+    const isSun=dow===0;
+    const isHoliday=HOLIDAYS.has(ds);
+    const isRed=isSun||isHoliday;
+    const dowStr=DOW_STR[dow===0?6:dow-1];
+    const evts=(evtMap[ds]||[]).slice().sort((a,b)=>(a.timeStart||a.time||'').localeCompare(b.timeStart||b.time||''));
+    const lblCls='day-lbl'+(isToday?' is-today':isRed?' is-holiday':dow===6?' is-weekend':'');
+    const holidayNameM = {'2025-01-01':'신정','2025-01-28':'설날연휴','2025-01-29':'설날','2025-01-30':'설날연휴','2025-03-01':'삼일절','2025-05-05':'어린이날','2025-05-06':'대체공휴일','2025-06-06':'현충일','2025-08-15':'광복절','2025-10-03':'개천절','2025-10-06':'추석연휴','2025-10-07':'추석','2025-10-08':'추석연휴','2025-10-09':'한글날','2025-12-25':'성탄절','2026-01-01':'신정','2026-02-17':'설날연휴','2026-02-18':'설날','2026-02-19':'설날연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날','2026-06-06':'현충일','2026-08-17':'광복절','2026-09-24':'추석연휴','2026-09-25':'추석','2026-09-26':'추석연휴','2026-10-09':'한글날','2026-12-25':'성탄절'};
+    const hName = holidayNameM[ds] || neisHolidays[ds] || (isSun?'일요일':'');
+    let evtsHtml='';
+    if(evts.length===0){
+      evtsHtml=`<span class="no-evt">${isRed&&hName?`🔴 ${hName}`:'일정 없음'}</span>`;
+    } else {
+      const redTag = isRed&&hName ? `<span class="holiday-tag">🔴 ${hName}</span>` : '';
+      evtsHtml = redTag + evts.map(e=>{
+        const time=(e.timeStart||e.time||'')+(e.timeEnd?` ~ ${e.timeEnd}`:'');
+        return `<div class="entry-card">
+          <div class="entry-card-top">
+            <span class="m-dept">${e.dept}</span>
+            ${time?`<span class="m-time">⏰ ${time}`+'</span>':''}
+            <button class="entry-del-btn" onclick="delEntryMonthly(${e.id})" title="삭제">✕</button>
+          </div>
+          <div class="entry-card-content">${e.content}</div>
+          <div class="entry-card-meta">
+            ${e.person?`<span>👤 ${e.person}</span>`:''}
+            ${e.place?`<span>📍 ${e.place}</span>`:''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    const row=document.createElement('div'); row.className='day-row';
+    row.innerHTML=`
+      <div class="${lblCls}">
+        <div class="d-date">${String(day).padStart(2,'0')}일${isToday?' 🔵':''}</div>
+        <div class="d-dow">${dowStr}요일</div>
+      </div>
+      <div class="day-events">${evtsHtml}</div>`;
+    blk.appendChild(row);
+  });
+  container.appendChild(blk);
+}
+
+function changeMonth(dir){ currentMonth.setMonth(currentMonth.getMonth()+dir); renderMonthly(); }
+
+// ===== DEPT MANAGE =====
+function openDeptsTab() {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tabBtn-depts').classList.add('active');
+  document.getElementById('tab-depts').classList.add('active');
+  renderDeptGrid();
+}
+function renderDeptGrid() {
+  const g=document.getElementById('deptGrid'); g.innerHTML='';
+  depts.forEach((d,i)=>{
+    const div=document.createElement('div'); div.className='dept-item';
+    div.innerHTML=`<input type="text" value="${d}" id="di_${i}"/><button class="btn-dept-del" onclick="rmDept(${i})">✕</button>`;
+    g.appendChild(div);
+  });
+}
+function saveDepts(){
+  depts=Array.from(document.querySelectorAll('[id^="di_"]')).map(i=>i.value.trim()).filter(v=>v);
+  saveLocal(); renderDeptDD(); renderDeptGrid(); renderWeekly();
+  showToast('✅ 부서 목록이 저장되었습니다.');
+}
+function addDept(){ depts.push('새부서'); renderDeptGrid(); }
+function rmDept(i){ depts.splice(i,1); renderDeptGrid(); }
+
+// ===== CONFIG =====
+function openConfig(){ loadCfgUI(); document.getElementById('configPanel').classList.remove('hidden'); }
+function closeConfig(){ document.getElementById('configPanel').classList.add('hidden'); }
+function loadCfgUI(){
+  if(cfg.script) document.getElementById('cfgScript').value=cfg.script;
+  if(cfg.calId)  document.getElementById('cfgCalId').value=cfg.calId;
+  if(cfg.apiKey) document.getElementById('cfgApiKey').value=cfg.apiKey;
+  if(cfg.neisKey)      document.getElementById('cfgNeisKey').value=cfg.neisKey;
+  if(cfg.neisOrgCode)  document.getElementById('cfgNeisOrgCode').value=cfg.neisOrgCode;
+  if(cfg.neisSchulCode)document.getElementById('cfgNeisSchulCode').value=cfg.neisSchulCode;
+  renderNeisHolidayList();
+}
+function saveConfig(){
+  cfg.script        = document.getElementById('cfgScript').value.trim();
+  cfg.calId         = document.getElementById('cfgCalId').value.trim();
+  cfg.apiKey        = document.getElementById('cfgApiKey').value.trim();
+  cfg.neisKey       = document.getElementById('cfgNeisKey').value.trim();
+  cfg.neisOrgCode   = document.getElementById('cfgNeisOrgCode').value;
+  cfg.neisSchulCode = document.getElementById('cfgNeisSchulCode').value.trim();
+  localStorage.setItem('wh_cfg', JSON.stringify(cfg));
+  showToast('✅ 설정이 저장되었습니다.');
+}
+
+// ===== NEIS HOLIDAY SYNC =====
+// neisHolidays: { 'YYYY-MM-DD': '행사명', ... }  stored in localStorage
+let neisHolidays = JSON.parse(localStorage.getItem('wh_neis_holidays') || '{}');
+
+// Merge into HOLIDAYS set on load
+function applyNeisHolidays() {
+  Object.keys(neisHolidays).forEach(d => HOLIDAYS.add(d));
+}
+
+function renderNeisHolidayList() {
+  const box = document.getElementById('neisHolidayList');
+  if (!box) return;
+  const keys = Object.keys(neisHolidays).sort();
+  if (keys.length === 0) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div style="font-weight:700;color:var(--blue-dark);margin-bottom:6px;">📋 NEIS에서 불러온 휴일 (${keys.length}건)</div>`
+    + keys.map(k => `<span style="display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--border);border-radius:4px;padding:2px 8px;margin:2px;font-size:11px;">
+        <span style="color:#b71c1c;">●</span> ${k} <span style="color:var(--text-sub);">${neisHolidays[k]}</span>
+        <button onclick="removeNeisHoliday('${k}')" style="border:none;background:none;color:#999;cursor:pointer;font-size:11px;padding:0 2px;">✕</button>
+      </span>`).join('');
+}
+
+function removeNeisHoliday(ds) {
+  delete neisHolidays[ds];
+  HOLIDAYS.delete(ds);
+  localStorage.setItem('wh_neis_holidays', JSON.stringify(neisHolidays));
+  renderNeisHolidayList();
+  renderWeekly(); renderMonthly();
+  showToast('삭제되었습니다.');
+}
+
+async function syncNeisHolidays() {
+  const key   = document.getElementById('cfgNeisKey').value.trim();
+  const org   = document.getElementById('cfgNeisOrgCode').value;
+  const schul = document.getElementById('cfgNeisSchulCode').value.trim();
+  const status = document.getElementById('neisStatus');
+
+  if (!key)   { showToast('NEIS API Key를 입력하세요.', true); return; }
+  if (!org)   { showToast('시도교육청 코드를 선택하세요.', true); return; }
+  if (!schul) { showToast('학교 코드를 입력하세요.', true); return; }
+
+  status.textContent = '⏳ 불러오는 중...';
+  status.style.color = 'var(--text-sub)';
+
+  const year = new Date().getFullYear();
+  // Fetch current year and next year
+  const years = [year, year + 1];
+  let totalAdded = 0;
+  let errors = [];
+
+  for (const yr of years) {
+    // NEIS API: 학사일정 (AA_TYPE: 공휴일=1, 재량휴업=4, 기타휴일=등)
+    // We fetch all AA_TYPE that mean school is closed
+    const fromYmd = `${yr}0101`;
+    const toYmd   = `${yr}1231`;
+    // NEIS 학사일정 API endpoint (CORS 이슈로 직접 호출 가능한 JSON 방식)
+    const url = `https://open.neis.go.kr/hub/SchoolSchedule?KEY=${key}&Type=json&pIndex=1&pSize=200&ATPT_OFCDC_SC_CODE=${org}&SD_SCHUL_CODE=${schul}&AA_FROM_YMD=${fromYmd}&AA_TO_YMD=${toYmd}`;
+
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      // Check for API error
+      const result = data.SchoolSchedule;
+      if (!result) {
+        // API returned error code (no data case)
+        const errRes = data.RESULT;
+        if (errRes && errRes.CODE !== 'INFO-000') {
+          errors.push(`${yr}년: ${errRes.MESSAGE || '데이터 없음'}`);
+        }
+        continue;
+      }
+
+      const rows = result[1]?.row || [];
+      rows.forEach(row => {
+        // AA_TYPE: 공휴일(1), 재량휴업일(4), 방학(2), 기타(3,5...)
+        // 학교가 쉬는 날: type 1(공휴일), 4(재량휴업), 2(방학시작/종업식 등), 3(기타학사)
+        const type = String(row.AA_TYPE || '');
+        const name = (row.EVENT_NM || '').trim();
+        const ymd  = String(row.AA_YMD || '').trim(); // YYYYMMDD
+        if (!ymd || ymd.length !== 8) return;
+
+        const ds = `${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`;
+
+        // Include: 공휴일(1), 재량휴업(4), 학교장재량휴업(5), 기타(3)
+        // Exclude: 방학(2) — 방학은 개별 날짜가 너무 많아 별도처리
+        if (['1','3','4','5'].includes(type)) {
+          if (!neisHolidays[ds]) {
+            neisHolidays[ds] = name;
+            HOLIDAYS.add(ds);
+            totalAdded++;
+          }
+        }
+      });
+    } catch(e) {
+      errors.push(`${yr}년 요청 실패: ${e.message}`);
+    }
+  }
+
+  localStorage.setItem('wh_neis_holidays', JSON.stringify(neisHolidays));
+  renderNeisHolidayList();
+  renderWeekly();
+  renderMonthly();
+
+  if (errors.length > 0) {
+    status.textContent = `⚠️ 일부 오류: ${errors.join(' / ')}`;
+    status.style.color = '#e65100';
+    showToast('⚠️ 일부 연도 데이터를 가져오지 못했습니다.', true);
+  } else if (totalAdded === 0) {
+    status.textContent = '데이터가 없거나 이미 최신입니다.';
+    status.style.color = 'var(--text-sub)';
+    showToast('ℹ️ 새로 추가된 휴일이 없습니다.');
+  } else {
+    status.textContent = `✅ ${totalAdded}건 추가됨`;
+    status.style.color = 'var(--success)';
+    showToast(`✅ NEIS 학사일정 ${totalAdded}건 반영 완료`);
+  }
+}
+
+// ===== SHEET =====
+async function pushSheet(entry){
+  if(!cfg.script)return;
+  try{ await fetch(cfg.script,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'addEntry',weekKey:currentWeek,entry})}); }
+  catch(e){ console.warn(e); }
+}
+async function testSheet(){
+  if(!cfg.script){showToast('Apps Script URL을 입력하세요.',true);return;}
+  showToast('🔗 테스트 중...');
+  try{ await fetch(cfg.script,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'test'})}); showToast('✅ 전송 완료 (no-cors)'); }
+  catch(e){ showToast('❌ '+e.message,true); }
+}
+
+// ===== CALENDAR =====
+async function syncCalendar(){
+  if(!cfg.apiKey||!cfg.calId){showToast('설정에서 API Key와 Calendar ID를 입력하세요.',true);return;}
+  const days=weekDays(currentWeek);
+  const url=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calId)}/events?key=${cfg.apiKey}&timeMin=${days[0]}T00:00:00Z&timeMax=${days[4]}T23:59:59Z&singleEvents=true&orderBy=startTime`;
+  try{
+    showToast('📅 동기화 중...');
+    const data=await(await fetch(url)).json();
+    if(data.error){showToast('오류: '+data.error.message,true);return;}
+    let added=0;
+    (data.items||[]).forEach(ev=>{
+      const date=ev.start?.date||ev.start?.dateTime?.slice(0,10);
+      const content=ev.summary||'';
+      if(!entries[currentWeek])entries[currentWeek]=[];
+      if(!entries[currentWeek].find(e=>e.content===content&&e.date===date)){
+        entries[currentWeek].push({id:Date.now()+added,dept:'교무기획부',content,person:'',date,time:'',place:ev.location||''});added++;
+      }
+    });
+    saveLocal();renderWeekly();renderMonthly();
+    showToast(`✅ 동기화 완료 (${added}건 추가)`);
+  }catch(e){showToast('❌ '+e.message,true);}
+}
+
+// ===== SCHEDULE VIEW =====
+function openScheduleView(){
+  const days=weekDays(currentWeek);
+  document.getElementById('schedTitle').textContent=`${fs(days[0])} (월) ~ ${fs(days[4])} (금)`;
+  const we=entries[currentWeek]||[];
+  const byDay={};
+  days.forEach(d=>{byDay[d]=[];});
+  we.forEach(e=>{if(e.date&&byDay[e.date]!==undefined)byDay[e.date].push(e);});
+  const maxR=Math.max(1,...days.map(d=>byDay[d].length));
+  let html='<thead><tr><th style="width:46px;"></th>';
+  days.forEach((d,i)=>{html+=`<th class="day-col">${fs(d)}<br><small>${DAYS_KR[i]}</small></th>`;});
+  html+='</tr></thead><tbody>';
+  for(let r=0;r<maxR;r++){
+    html+=`<tr><td class="seq-lbl">${r+1}</td>`;
+    days.forEach(d=>{const e=byDay[d][r];html+=e?`<td><span class="evt-chip">${e.content}<br><small>${e.dept}</small></span></td>`:'<td></td>';});
+    html+='</tr>';
+  }
+  document.getElementById('schedTable').innerHTML=html+'</tbody>';
+  document.getElementById('schedMod').style.display='block';
+}
+function closeScheduleView(){ document.getElementById('schedMod').style.display='none'; }
+
+// ===== STORAGE =====
+function saveLocal(){
+  localStorage.setItem('wh_entries',JSON.stringify(entries));
+  localStorage.setItem('wh_depts',JSON.stringify(depts));
+}
+
+// ===== TABS =====
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='monthly')renderMonthly();
+}
+
+// ===== TOAST =====
+function showToast(msg,err=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className=err?'error show':'show';
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+init();
+</script>
+</body>
+</html>
