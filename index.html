@@ -31,10 +31,11 @@
   .header {
     background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
     color: white; padding: 0 24px; display: flex; align-items: center;
-    justify-content: space-between; height: 56px;
+    justify-content: space-between; height: 80px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100;
   }
-  .header h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-logo { height: 64px; width: 64px; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.35)); mix-blend-mode: screen; }
   .header-right { display: flex; gap: 8px; align-items: center; }
   .btn-header {
     background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
@@ -54,16 +55,16 @@
   .tab-btn:hover:not(.active) { color: var(--text-main); background: var(--bg-page); }
 
   /* MAIN */
-  .main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  .main { padding: 12px 16px; max-width: 1400px; margin: 0 auto; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
   /* CARD */
-  .card { background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border); margin-bottom: 16px; overflow: hidden; }
+  .card { background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; overflow: hidden; }
 
   /* WEEK SELECTOR */
   .week-select-bar {
-    display: flex; align-items: center; gap: 12px; padding: 13px 16px;
+    display: flex; align-items: center; gap: 12px; padding: 9px 14px;
     background: var(--blue-pale); border-bottom: 1px solid var(--border); flex-wrap: wrap;
   }
   .week-select-bar label { font-size: 13px; font-weight: 700; color: var(--blue-dark); white-space: nowrap; }
@@ -78,36 +79,52 @@
   }
   .btn-sync:hover { background: var(--accent-hover); }
 
-  /* INPUT FORM */
-  .input-grid {
+  /* INPUT FORM - 2행 레이아웃 */
+  .input-row {
     display: grid;
-    grid-template-columns: 140px 1fr 90px 120px 180px 100px auto;
-    gap: 8px; align-items: center; padding: 12px 16px;
-    background: #fafcff; border-bottom: 1px solid var(--border);
+    gap: 8px; align-items: center; padding: 12px 16px 0;
+    background: #fafcff;
   }
-  .input-grid input, .input-grid select {
-    font-family: var(--font); font-size: 13px; padding: 7px 10px;
-    border: 1px solid var(--border); border-radius: 6px; background: white; color: var(--text-main); width: 100%;
+  .input-row-1 {
+    grid-template-columns: 160px 1fr 1fr;
   }
-  .input-grid input:focus, .input-grid select:focus {
+  .input-row-2 {
+    grid-template-columns: 1fr 1fr 1fr auto;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .input-row input, .input-row select {
+    font-family: var(--font); font-size: 13px; padding: 9px 11px;
+    border: 1px solid var(--border); border-radius: 6px; background: white;
+    color: var(--text-main); width: 100%;
+  }
+  .input-row input:focus, .input-row select:focus {
     outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,136,229,0.15);
   }
+  .input-label {
+    font-size: 11px; font-weight: 700; color: var(--text-sub);
+    margin-bottom: 3px; padding-left: 2px;
+  }
+  .input-field { display: flex; flex-direction: column; }
   .btn-register {
-    padding: 7px 16px; background: var(--blue-dark); color: white; border: none;
-    border-radius: 6px; font-size: 13px; font-family: var(--font); font-weight: 700;
+    padding: 9px 20px; background: var(--blue-dark); color: white; border: none;
+    border-radius: 6px; font-size: 14px; font-family: var(--font); font-weight: 700;
     cursor: pointer; white-space: nowrap; transition: background 0.15s;
+    align-self: flex-end; height: 42px;
   }
   .btn-register:hover { background: var(--blue-mid); }
 
-  /* TIME RANGE */
-  .time-range { display: flex; align-items: center; gap: 4px; width: 100%; }
-  .time-range input {
+  /* DATE / TIME RANGE */
+  .date-range, .time-range { display: flex; align-items: center; gap: 4px; width: 100%; }
+  .date-range input, .time-range input {
     flex: 1; min-width: 0;
-    font-family: var(--font); font-size: 13px; padding: 7px 6px;
+    font-family: var(--font); font-size: 13px; padding: 9px 6px;
     border: 1px solid var(--border); border-radius: 6px; background: white;
     color: var(--text-main); width: 100%; text-align: center;
   }
-  .time-range input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,136,229,0.15); }
+  .date-range input:focus, .time-range input:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,136,229,0.15);
+  }
   .time-sep { font-size: 12px; color: var(--text-sub); white-space: nowrap; flex-shrink: 0; }
 
   /* TABLE */
@@ -189,6 +206,9 @@
   #weeklyList .day-row:last-child { border-bottom: none; }
   #weeklyList .day-events { gap: 8px; padding: 10px 12px; flex-wrap: wrap; align-items: flex-start; }
 
+  .day-lbl.is-saturday { background: #f0f4ff; border-right-color: #9fa8da; }
+  .day-lbl.is-saturday .d-date { color: #283593; }
+  .day-lbl.is-saturday .d-dow { color: #3949ab; }
   /* HOLIDAY */
   .day-lbl.is-holiday { background: #fff0f0; border-right-color: #ef9a9a; }
   .day-lbl.is-holiday .d-date { color: #b71c1c; }
@@ -347,7 +367,7 @@
 
 <!-- HEADER -->
 <div class="header">
-  <h1>🏫 원화중학교 주간 일정표</h1>
+  <div style="display:flex;align-items:center;gap:12px;"><img src="data:image/png;base64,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" class="header-logo" alt="원화중학교 마크"><h1>원화중학교 주간 일정표</h1></div>
   <div class="header-right">
     <button class="btn-header" onclick="openScheduleView()">📋 학교일정 조회</button>
     <button class="btn-header" onclick="requirePw(openConfig)">⚙️ 설정</button>
@@ -467,17 +487,43 @@
         <select id="weekSelect" onchange="onWeekChange()"></select>
         <button class="btn-sync" onclick="syncCalendar()">📅 캘린더 동기화</button>
       </div>
-      <div class="input-grid">
-        <select id="inDept"><option value="">부서 선택</option></select>
-        <input type="text" id="inContent" placeholder="업무내용 입력" />
-        <input type="text" id="inPerson" placeholder="담당자" />
-        <input type="date" id="inDate" />
-        <div class="time-range">
-          <input type="text" id="inTimeStart" placeholder="시작 (예: 09:00)" />
-          <span class="time-sep">~</span>
-          <input type="text" id="inTimeEnd" placeholder="마침 (예: 10:00)" />
+      <!-- 1행: 부서 / 업무내용 / 담당자·참여자 -->
+      <div class="input-row input-row-1">
+        <div class="input-field">
+          <div class="input-label">부서</div>
+          <select id="inDept"><option value="">부서 선택</option></select>
         </div>
-        <input type="text" id="inPlace" placeholder="장소" />
+        <div class="input-field">
+          <div class="input-label">업무내용</div>
+          <input type="text" id="inContent" placeholder="업무내용을 입력하세요" />
+        </div>
+        <div class="input-field">
+          <div class="input-label">담당자 / 참여자</div>
+          <input type="text" id="inPerson" placeholder="담당자 또는 참여자" />
+        </div>
+      </div>
+      <!-- 2행: 날짜(시작~마침) / 시간(시작~마침) / 장소 / 등록버튼 -->
+      <div class="input-row input-row-2">
+        <div class="input-field">
+          <div class="input-label">날짜 (시작 ~ 마침)</div>
+          <div class="date-range">
+            <input type="date" id="inDateStart" />
+            <span class="time-sep">~</span>
+            <input type="date" id="inDateEnd" placeholder="마침 (선택)" />
+          </div>
+        </div>
+        <div class="input-field">
+          <div class="input-label">시간 (시작 ~ 마침)</div>
+          <div class="time-range">
+            <input type="text" id="inTimeStart" placeholder="시작 (예: 09:00)" />
+            <span class="time-sep">~</span>
+            <input type="text" id="inTimeEnd" placeholder="마침 (예: 10:00)" />
+          </div>
+        </div>
+        <div class="input-field">
+          <div class="input-label">장소</div>
+          <input type="text" id="inPlace" placeholder="장소" />
+        </div>
         <button class="btn-register" onclick="addEntry()">등록</button>
       </div>
     </div>
@@ -622,9 +668,9 @@ function getWeeks() {
   while (d.getDay() !== 1) d.setDate(d.getDate()+1);
   for (let i=0;i<55;i++) {
     const mon = new Date(d);
-    const fri = new Date(d); fri.setDate(fri.getDate()+4);
+    const sun = new Date(d); sun.setDate(sun.getDate()+6);
     if (mon.getFullYear() > year+1) break;
-    weeks.push({ key: fmtLocal(mon), label: `${fs(mon)} ~ ${fs(fri)}`, fri });
+    weeks.push({ key: fmtLocal(mon), label: `${fs(mon)} ~ ${fs(sun)}`, fri: sun });
     d.setDate(d.getDate()+7);
   }
   return weeks;
@@ -641,8 +687,8 @@ function fs(d) {
 }
 function fmd(s) { if(!s)return''; const d=new Date(s+'T00:00:00'); return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`; }
 function weekDays(wk) {
-  // Generate Mon~Fri from week key (Monday date string)
-  return Array.from({length:5}, (_,i) => {
+  // Generate Mon~Sun (7 days) from week key (Monday date string)
+  return Array.from({length:7}, (_,i) => {
     const d = new Date(wk+'T00:00:00');
     d.setDate(d.getDate()+i);
     return fmtLocal(d);
@@ -693,24 +739,58 @@ function renderDeptDD() {
 
 // ===== ADD ENTRY =====
 function addEntry() {
-  const dept=document.getElementById('inDept').value;
-  const content=document.getElementById('inContent').value.trim();
-  const person=document.getElementById('inPerson').value.trim();
-  const date=document.getElementById('inDate').value;
-  const timeStart=document.getElementById('inTimeStart').value.trim();
-  const timeEnd=document.getElementById('inTimeEnd').value.trim();
-  const place=document.getElementById('inPlace').value.trim();
-  if (!dept){showToast('부서를 선택하세요.',true);return;}
-  if (!content){showToast('업무내용을 입력하세요.',true);return;}
-  if (!entries[currentWeek]) entries[currentWeek]=[];
-  const e={id:Date.now(),dept,content,person,date,timeStart,timeEnd,place};
-  entries[currentWeek].push(e);
+  const dept      = document.getElementById('inDept').value;
+  const content   = document.getElementById('inContent').value.trim();
+  const person    = document.getElementById('inPerson').value.trim();
+  const dateStart = document.getElementById('inDateStart').value;
+  const dateEnd   = document.getElementById('inDateEnd').value;
+  const timeStart = document.getElementById('inTimeStart').value.trim();
+  const timeEnd   = document.getElementById('inTimeEnd').value.trim();
+  const place     = document.getElementById('inPlace').value.trim();
+
+  if (!dept)    { showToast('부서를 선택하세요.', true); return; }
+  if (!content) { showToast('업무내용을 입력하세요.', true); return; }
+
+  // Build list of dates to add
+  let dates = [];
+  if (!dateStart) {
+    dates = ['']; // no date specified
+  } else if (!dateEnd || dateEnd <= dateStart) {
+    dates = [dateStart]; // single date
+  } else {
+    // Range: add every day from dateStart to dateEnd
+    let cur = new Date(dateStart + 'T00:00:00');
+    const end = new Date(dateEnd + 'T00:00:00');
+    while (cur <= end) {
+      dates.push(fmtLocal(cur));
+      cur.setDate(cur.getDate() + 1);
+    }
+  }
+
+  dates.forEach(date => {
+    // Find which week this date belongs to
+    const wk = date ? getWeekKeyForDate(date) : currentWeek;
+    if (!entries[wk]) entries[wk] = [];
+    const e = { id: Date.now() + Math.random(), dept, content, person, date, timeStart, timeEnd, place };
+    entries[wk].push(e);
+    pushSheet(e);
+  });
+
   saveLocal();
-  pushSheet(e);
   renderWeekly();
   renderMonthly();
-  ['inContent','inPerson','inDate','inTimeStart','inTimeEnd','inPlace'].forEach(id=>document.getElementById(id).value='');
-  showToast('✅ 등록되었습니다.');
+  ['inContent','inPerson','inDateStart','inDateEnd','inTimeStart','inTimeEnd','inPlace']
+    .forEach(id => document.getElementById(id).value = '');
+  showToast(`✅ ${dates.length > 1 ? dates.length + '일치 ' : ''}등록되었습니다.`);
+}
+
+// 날짜 문자열로부터 해당 주의 월요일(weekKey) 반환
+function getWeekKeyForDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const dow = d.getDay(); // 0=Sun
+  const diff = dow === 0 ? -6 : 1 - dow; // Monday offset
+  d.setDate(d.getDate() + diff);
+  return fmtLocal(d);
 }
 
 function delEntry(id) {
@@ -802,6 +882,7 @@ function renderTimetable() {
     let lblCls = 'day-lbl';
     if (isToday) lblCls += ' is-today';
     else if (isRed) lblCls += ' is-holiday';
+    else if (dow === 6) lblCls += ' is-saturday';
 
     // Holiday label
     const holidayNames = {
@@ -1150,7 +1231,7 @@ async function testSheet(){
 async function syncCalendar(){
   if(!cfg.apiKey||!cfg.calId){showToast('설정에서 API Key와 Calendar ID를 입력하세요.',true);return;}
   const days=weekDays(currentWeek);
-  const url=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calId)}/events?key=${cfg.apiKey}&timeMin=${days[0]}T00:00:00Z&timeMax=${days[4]}T23:59:59Z&singleEvents=true&orderBy=startTime`;
+  const url=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calId)}/events?key=${cfg.apiKey}&timeMin=${days[0]}T00:00:00Z&timeMax=${days[6]}T23:59:59Z&singleEvents=true&orderBy=startTime`;
   try{
     showToast('📅 동기화 중...');
     const data=await(await fetch(url)).json();
@@ -1172,7 +1253,7 @@ async function syncCalendar(){
 // ===== SCHEDULE VIEW =====
 function openScheduleView(){
   const days=weekDays(currentWeek);
-  document.getElementById('schedTitle').textContent=`${fs(days[0])} (월) ~ ${fs(days[4])} (금)`;
+  document.getElementById('schedTitle').textContent=`${fs(days[0])} (월) ~ ${fs(days[6])} (일)`;
   const we=entries[currentWeek]||[];
   const byDay={};
   days.forEach(d=>{byDay[d]=[];});
